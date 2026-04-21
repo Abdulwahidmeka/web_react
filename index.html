@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Chatbot</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        max-width: 500px;
+        margin: 20px auto;
+      }
+
+      .chat-box {
+        border: 1px solid #ccc;
+        padding: 10px;
+        height: 300px;
+        overflow-y: auto;
+        margin-bottom: 10px;
+      }
+
+      .user {
+        text-align: right; /* Align user messages to the right */
+        color: blue;
+      }
+
+      .bot {
+        text-align: left; /* Align bot messages to the left */
+        color: green;
+      }
+
+      .time {
+        font-size: 10px;
+        color: gray;
+      }
+
+      input {
+        width: 70%;
+        padding: 5px;
+      }
+
+      button {
+        padding: 5px 10px;
+        margin-left: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      const { useState, useEffect, useRef } = React;
+
+      function ChatInput({ onSend }) {
+        const [text, setText] = useState("");
+
+        function handleSend() {
+          if (text.trim() === "") return;
+          onSend(text);
+          setText("");
+        }
+
+        function handleKeyDown(e) {
+          if (e.key === "Enter") {
+            handleSend(); // Send message when Enter is pressed
+          }
+        }
+
+        return (
+          <div>
+            <input
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={handleKeyDown} // Listen for Enter key
+              placeholder="Type a message..."
+            />
+            <button onClick={handleSend}>Send</button>
+          </div>
+        );
+      }
+
+      function App() {
+        const [messages, setMessages] = useState([]);
+        const chatRef = useRef(null); // Reference to chat container
+
+        function handleSend(userText) {
+          const time = new Date().toLocaleTimeString(); // Get current time
+
+          const newMessages = [
+            ...messages,
+            { text: userText, sender: "user", time }, // Add time to user message
+            { text: getBotReply(userText), sender: "bot", time } // Add time to bot message
+          ];
+
+          setMessages(newMessages);
+        }
+
+        function getBotReply(text) {
+          const lowerText = text.toLowerCase();
+
+          if (lowerText.includes("hello")) return "Hi there!";
+          if (lowerText.includes("how are you")) return "I'm doing great!";
+          if (lowerText.includes("name")) return "I'm Abdu Bot 🤖"; // New reply
+          if (lowerText.includes("bye")) return "Goodbye!"; // New reply
+
+          return "Try asking something else 🙂";
+        }
+
+        function clearChat() {
+          setMessages([]); // Clear all messages
+        }
+
+        useEffect(() => {
+          if (chatRef.current) {
+            chatRef.current.scrollTop = chatRef.current.scrollHeight; // Auto-scroll to bottom
+          }
+        }, [messages]);
+
+        return (
+          <div>
+            <h1>Abdu Chatbot</h1>
+
+            <div className="chat-box" ref={chatRef}>
+              {messages.map((msg, index) => (
+                <div key={index} className={msg.sender}>
+                  <strong>{msg.sender}:</strong> {msg.text}
+                  <div className="time">{msg.time}</div> {/* Show timestamp */}
+                </div>
+              ))}
+            </div>
+
+            <ChatInput onSend={handleSend} />
+
+            <button onClick={clearChat}>Clear Chat</button> {/* Clear chat button */}
+          </div>
+        );
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
