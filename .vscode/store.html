@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simple online music store">
+    <title>The Generics Store</title>
+    <link rel="stylesheet" href="style.css">
+   
+</head> 
+
+<body>
+<script src="store.js"></script> 
+    <!-- HEADER -->
+    <header class="main-header">
+        <nav class="main-nav nav">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="store.html">STORE</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+            </ul>
+        </nav>
+        <h1 class="band-name band-name-large">The Generics</h1>
+    </header>
+
+    <!-- STORE SECTION -->
+    <section class="container content-section">
+        <h2 class="section-header">Music</h2>
+
+        <div class="shop-items">
+
+            <!-- ITEM 1 -->
+            <div class="shop-item">
+                <span class="shop-item-title">Album 1</span>
+                <img class="shop-item-image" src="images/image5.png" alt="Album 1">
+                <div class="shop-item-details">
+                    <span class="shop-item-price">$12.99</span>
+                    <button class="btn btn-primary shop-item-button" type="button">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- ITEM 2 -->
+            <div class="shop-item">
+                <span class="shop-item-title">Album 2</span>
+                <img class="shop-item-image" src="images/image2.png" alt="Album 2">
+                <div class="shop-item-details">
+                    <span class="shop-item-price">$14.99</span>
+                    <button class="btn btn-primary shop-item-button" type="button">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- ITEM 3 -->
+            <div class="shop-item">
+                <span class="shop-item-title">Album 3</span>
+                <img class="shop-item-image" src="images/image3.png" alt="Album 3">
+                <div class="shop-item-details">
+                    <span class="shop-item-price">$9.99</span>
+                    <button class="btn btn-primary shop-item-button" type="button">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- ITEM 4 -->
+            <div class="shop-item">
+                <span class="shop-item-title">Album 4</span>
+                <img class="shop-item-image" src="images/image4.png" alt="Album 4">
+                <div class="shop-item-details">
+                    <span class="shop-item-price">$11.99</span>
+                    <button class="btn btn-primary shop-item-button" type="button">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CART SECTION -->
+    <section class="container content-section">
+        <h2 class="section-header">Cart</h2>
+
+        <div class="cart-row">
+            <span class="cart-item cart-header cart-column">ITEM</span>
+            <span class="cart-price cart-header cart-column">PRICE</span>
+            <span class="cart-quantity cart-header cart-column">QUANTITY</span>
+        </div>
+
+        <div class="cart-items">
+            <!-- Items will be added here by JavaScript -->
+        </div>
+
+        <div class="cart-total">
+            <strong class="cart-total-title">Total</strong>
+            <span class="cart-total-price">$0</span>
+        </div>
+
+        <button class="btn btn-primary btn-purchase" type="button">
+            Purchase
+        </button>
+    </section>
+
+</body>
+</html>
